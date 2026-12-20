@@ -10,19 +10,16 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - name: Checkout source
-        uses: actions/checkout@v7.0.1
-
-      - name: Setup Go
-        uses: actions/setup-go@v7.1.0
+      - uses: actions/checkout@v7.0.1
         with:
-          go-version: 1.24.x
-
+          persist-credentials: false
+      - uses: actions/setup-go@v7.1.0
+        with:
+          go-version: '1.24.x'
       - name: Build binaries
-        run: |
-          make build
-
+        run: make build
       - name: Release
         uses: softprops/action-gh-release@v3.0.6
         with:
